@@ -108,7 +108,7 @@
         </button>
 
         <div class="text-center small text-muted">
-            Đã có tài khoản? 
+            Đã có tài khoản?
             <a href="<c:url value='/login'/>" class="text-decoration-none fw-bold" style="color: #667eea;">Đăng nhập</a>
         </div>
     </form>

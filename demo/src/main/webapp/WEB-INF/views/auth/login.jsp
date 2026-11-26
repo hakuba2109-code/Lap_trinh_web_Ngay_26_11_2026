@@ -120,7 +120,7 @@
         </button>
 
         <div class="text-center small text-muted">
-            Chưa có tài khoản? 
+            Chưa có tài khoản?
             <a href="<c:url value='/register'/>" class="text-decoration-none fw-bold" style="color: #667eea;">Đăng ký ngay</a>
         </div>
     </form>
