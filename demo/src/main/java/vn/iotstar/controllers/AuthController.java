@@ -63,7 +63,7 @@ public class AuthController {
         if (user != null) {
             session.setAttribute("currentUser", user);
             if ("ADMIN".equals(user.getRole())) {
-                return "redirect:/admin/categories/searchpaginated";
+                return "redirect:/admin/categories";
             }
             return "redirect:/";
         } else {

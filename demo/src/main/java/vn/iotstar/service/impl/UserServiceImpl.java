@@ -2,6 +2,9 @@ package vn.iotstar.service.impl;
 
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import vn.iotstar.entity.User;
 import vn.iotstar.repository.UserRepository;
@@ -41,5 +44,41 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
+    }
+
+    @Override
+    public Page<User> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return userRepository.findAll(pageable);
+    }
+
+    @Override
+    public Page<User> searchByKeyword(String keyword, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return userRepository.searchByKeyword(keyword, pageable);
+    }
+
+    @Override
+    public Optional<User> findById(Long id) {
+        return userRepository.findById(id);
+    }
+
+    @Override
+    public User update(User user, String newPassword) {
+        User existing = userRepository.findById(user.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy người dùng!"));
+        existing.setUsername(user.getUsername());
+        existing.setFullname(user.getFullname());
+        existing.setEmail(user.getEmail());
+        existing.setRole(user.getRole());
+        if (newPassword != null && !newPassword.isBlank()) {
+            existing.setPassword(newPassword);
+        }
+        return userRepository.save(existing);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        userRepository.deleteById(id);
     }
 }

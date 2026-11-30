@@ -65,7 +65,18 @@
     
     <c:choose>
         <c:when test="${not empty currentUser}">
-            <p class="text-muted small mb-3">Người dùng: <strong>${currentUser.username}</strong></p>
+            <p class="text-muted small mb-3">Người dùng: <strong>${currentUser.username}</strong>
+                <span class="badge bg-secondary">${currentUser.role}</span></p>
+            <c:if test="${currentUser.role == 'ADMIN'}">
+                <div class="d-flex flex-column gap-2 mb-3">
+                    <a href="<c:url value='/admin/categories'/>" class="btn btn-primary-gradient text-decoration-none">
+                        <i class="bi bi-tags me-2"></i>Quản lý Danh mục
+                    </a>
+                    <a href="<c:url value='/admin/users'/>" class="btn btn-outline-primary rounded-3 text-decoration-none">
+                        <i class="bi bi-people me-2"></i>Quản lý Người dùng
+                    </a>
+                </div>
+            </c:if>
             <form action="<c:url value='/logout'/>" method="post" style="display:inline">
                 <button type="submit" class="logout-btn">Đăng xuất</button>
             </form>
